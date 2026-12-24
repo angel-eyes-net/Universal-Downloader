@@ -23,7 +23,7 @@ python server.py
 It prints two links, one for the computer and one for your phone. Open the phone link while on the same Wi-Fi, then add it to your Home Screen. The computer has to be on, with the helper running, for downloads to work.
 
 - **From the GitHub Pages copy:** tap **Connect** and paste the `localhost` link. This works on the computer running the helper, in browsers that allow it (Safari doesn't). Browsers block secure pages from reaching plain `http` addresses on your network, so on a phone use the helper's own link.
-- **Sites that need sign-in** (often Instagram, Facebook, Reddit, Patreon): `python server.py --cookies-from-browser firefox`
+- **Sites that need sign-in** (often Instagram, Facebook, Reddit, Vimeo, Patreon): `python server.py --cookies-from-browser firefox`
 - **Only this computer:** `python server.py --local-only`
 - **A site stopped working:** sites change often, so run the `pip` command again to update.
 
