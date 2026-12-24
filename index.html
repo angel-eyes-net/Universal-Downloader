@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Universal Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Paste a link and save the video or audio. Built on yt-dlp.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Downloader">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top"><img src="icons/icon.svg" alt="" width="28" height="28">Downloader</a>
+  <button id="status" class="status" type="button"><i></i><span>Connect</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Paste a link.<br>Keep the video.</h1>
+    <p>Save video and audio from <span id="count">dozens of</span> major platforms, and more than a thousand other sites.</p>
+
+    <form id="form" class="card" novalidate>
+      <div class="field">
+        <span id="badge" class="badge" aria-hidden="true"></span>
+        <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="Paste a link" aria-label="Link to download" aria-describedby="hint">
+        <button id="paste" type="button" class="text" hidden>Paste</button>
+        <button id="clear" type="button" class="clear" aria-label="Clear link" hidden>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+      </div>
+      <p id="hint" class="hint" role="status"></p>
+      <div class="options">
+        <fieldset class="segmented">
+          <legend>Type</legend>
+          <label><input type="radio" name="kind" value="video" checked><span>Video</span></label>
+          <label><input type="radio" name="kind" value="audio"><span>Audio</span></label>
+        </fieldset>
+        <label class="select"><span>Quality</span><select id="quality"></select></label>
+      </div>
+      <button id="go" class="primary" type="submit">Get command</button>
+    </form>
+  </section>
+
+  <section id="jobs" class="wrap narrow" hidden>
+    <h2>Downloads</h2>
+    <ul id="joblist" class="list"></ul>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <h2>Platforms</h2>
+      <input id="search" type="search" placeholder="Search" aria-label="Search platforms" autocomplete="off">
+    </div>
+    <div id="cats" class="chips" role="group" aria-label="Filter platforms"></div>
+    <div id="grid" class="grid"></div>
+    <p id="none" class="quiet" hidden>Not in this list, but yt-dlp may still support it. Paste the link and try.</p>
+    <p class="quiet">Tap a platform to open it, then copy a link and come back. A person badge means it often needs your sign-in.</p>
+  </section>
+
+  <section class="wrap narrow" id="setup">
+    <h2>Set up one-tap downloads</h2>
+    <p class="lead">A web page can’t run yt-dlp by itself, so a small helper on your own computer does the downloading. Without it, this page gives you a command to run yourself.</p>
+    <ol class="list steps">
+      <li><h3>Start the helper</h3><p>On your computer, download this project and run:</p>
+        <div class="code"><code>pip install -U "yt-dlp[default]"</code><button type="button" class="text" data-copy>Copy</button></div>
+        <div class="code"><code>python server.py</code><button type="button" class="text" data-copy>Copy</button></div></li>
+      <li><h3>Open the link it prints</h3><p>Open it on your phone, on the same Wi-Fi. It already contains your private key.</p></li>
+      <li><h3>Add it to your Home Screen</h3><p>On iPhone, tap Share, then Add to Home Screen. On Android, open the browser menu and tap Add to Home screen.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Only download what you own or have permission to save. Some sites’ terms don’t allow downloading.</p>
+  <p>Powered by <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>. Not affiliated with any platform shown. Names and logos belong to their owners.</p>
+</footer>
+
+<dialog id="commandSheet" aria-labelledby="cmdTitle">
+  <form method="dialog"><h2 id="cmdTitle">Your command</h2><button class="text">Done</button></form>
+  <p>Run this in a terminal with yt-dlp and ffmpeg installed.</p>
+  <pre id="command" tabindex="0"></pre>
+  <button id="copyCommand" class="primary" type="button">Copy command</button>
+  <button id="toConnect" class="text wide" type="button">Download here instead</button>
+</dialog>
+
+<dialog id="connectSheet" aria-labelledby="conTitle">
+  <form method="dialog"><h2 id="conTitle">Connect your helper</h2><button class="text">Done</button></form>
+  <p>Paste the link that <b>server.py</b> printed.</p>
+  <form id="connectForm" novalidate>
+    <input id="server" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://localhost:8765/#key=…" aria-label="Helper link">
+    <p id="conMsg" class="hint" role="status"></p>
+    <button class="primary" type="submit">Connect</button>
+    <button id="forget" class="text wide" type="button" hidden>Disconnect</button>
+  </form>
+</dialog>
+
+<script src="platforms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
